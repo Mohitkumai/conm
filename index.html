@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .code-container {
+            background-color: #1e293b; /* Slate-800 for the background */
+            color: #f8fafc; /* Slate-50 for text */
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.875rem; /* text-sm */
+            line-height: 1.4;
+        }
+        .keyword { color: #5eead4; } /* Teal */
+        .string { color: #facc15; } /* Yellow */
+        .type { color: #60a5fa; } /* Blue */
+        .comment { color: #94a3b8; } /* Slate */
+        .function { color: #a78bfa; } /* Violet */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out, opacity 0.4s;
+            opacity: 0;
+        }
+        .accordion-checkbox:checked ~ .accordion-content {
+            max-height: 5000px; /* Ensures all code blocks expand fully */
+            opacity: 1;
+        }
+        .accordion-checkbox:checked ~ label .arrow-icon {
+            transform: rotate(180deg);
+        }
+        .group-heading {
+            background-color: #0369a1; /* Sky-700 */
+            color: white;
+            padding: 0.75rem 1rem;
+            margin-top: 2rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            font-weight: 800;
+            font-size: 1.25rem; /* text-xl */
+            text-transform: uppercase;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen font-sans pb-12">
+
+    <!-- Header -->
+    <header class="bg-blue-800 shadow-xl py-6 sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto px-4">
+            <h1 class="text-4xl font-extrabold text-white text-center tracking-wider">
+                Computer Oriented Numerical Methods (CONM)
+            </h1>
+            <p class="text-blue-200 text-center mt-1 text-base">Comprehensive C Code Reference for 28 Programs</p>
+        </div>
+    </header>
+    <!-- Main Content Area -->
+    <main class="max-w-5xl mx-auto p-4 md:p-8">
+        <div class="space-y-4">
+            <!-- ============================================== -->
+            <!-- SECTION I: Number System Conversions & Complements (1-6) -->
+            <!-- ============================================== -->
+            <h3 class="group-heading">I. Number System Conversions & Complements</h3>
+            <!-- Program 1: Convert Decimal to Binary -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-1" class="accordion-checkbox peer hidden" />
+                <label for="toggle-1" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">1. Convert Decimal to Binary (Recursive)</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 1: Convert Decimal to Binary */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+
+<span class="type">void</span> <span class="function">decimalToBinary</span>(<span class="type">int</span> n) {
+    <span class="keyword">if</span> (n == 0) {
+        <span class="function">printf</span>(<span class="string">"0"</span>);
+        <span class="keyword">return</span>;
+    }
+    <span class="keyword">if</span> (n > 1) {
+        <span class="function">decimalToBinary</span>(n / 2);
+    }
+    <span class="function">printf</span>(<span class="string">"%d"</span>, n % 2);
+}
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">int</span> number;
+    <span class="function">printf</span>(<span class="string">"Enter a whole number: "</span>);
+    <span class="function">scanf</span>(<span class="string">"%d"</span>, &number);
+
+    <span class="keyword">if</span> (number < 0) {
+        <span class="function">printf</span>(<span class="string">"Please enter a non-negative number.\n"</span>);
+        <span class="keyword">return</span> 0;
+    }
+    <span class="function">printf</span>(<span class="string">"Binary: "</span>);
+    <span class="function">decimalToBinary</span>(number);
+    <span class="function">printf</span>(<span class="string">"\n"</span>);
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- Program 2: Convert Binary to Decimal -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-2" class="accordion-checkbox peer hidden" />
+                <label for="toggle-2" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">2. Convert Binary (Integer) to Decimal (Recursive)</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 2: Convert Binary to Decimal */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+
+<span class="type">int</span> <span class="function">binaryToDecimal</span>(<span class="type">int</span> n, <span class="type">int</span> power) {
+    <span class="keyword">if</span> (n == 0) <span class="keyword">return</span> 0;
+
+    <span class="type">int</span> digit = n % 10;
+
+    <span class="keyword">if</span> (digit != 0 && digit != 1) <span class="keyword">return</span> -1; <span class="comment">// Invalid input check</span>
+
+    <span class="type">int</span> result = <span class="function">binaryToDecimal</span>(n / 10, power + 1);
+
+    <span class="keyword">if</span> (result == -1) <span class="keyword">return</span> -1;
+
+    <span class="comment">// Use bit shift for 2^power: 1 &lt;&lt; power</span>
+    <span class="keyword">return</span> digit * (1 << power) + result;
+}
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">int</span> binary;
+    <span class="function">printf</span>(<span class="string">"Enter a binary number (e.g., 1101): "</span>);
+    <span class="function">scanf</span>(<span class="string">"%d"</span>, &binary);
+
+    <span class="type">int</span> result = <span class="function">binaryToDecimal</span>(binary, 0);
+
+    <span class="keyword">if</span> (result == -1)
+        <span class="function">printf</span>(<span class="string">"Invalid binary number! Use only 0s and 1s.\n"</span>);
+    <span class="keyword">else</span>
+        <span class="function">printf</span>(<span class="string">"Decimal: %d\n"</span>, result);
+
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- Program 3: Convert Fractional Binary to Decimal -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-3" class="accordion-checkbox peer hidden" />
+                <label for="toggle-3" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">3. Convert Fractional Binary to Decimal</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 3: Convert Fractional Binary to Decimal */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;string.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;math.h&gt;</span>
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">char</span> binary[80];
+    <span class="function">printf</span>(<span class="string">"Enter a binary number (e.g., 101.101): "</span>);
+    <span class="function">scanf</span>(<span class="string">"%s"</span>, binary);
+
+    <span class="type">double</span> decimal = 0.0;
+    <span class="type">int</span> dotIndex = -1, i;
+
+    <span class="comment">// Find decimal point index</span>
+    <span class="keyword">for</span> (i = 0; binary[i] != <span class="string">'\0'</span>; i++) {
+        <span class="keyword">if</span> (binary[i] == <span class="string">'.'</span>) {
+            dotIndex = i;
+            <span class="keyword">break</span>;
+        }
+    }
+
+    <span class="comment">// Integer part conversion</span>
+    <span class="type">int</span> endIndex = (dotIndex == -1) ? <span class="function">strlen</span>(binary) - 1 : dotIndex - 1;
+    <span class="type">int</span> power = endIndex;
+    <span class="keyword">for</span> (i = 0; i <= endIndex; i++) {
+        <span class="keyword">if</span> (binary[i] == <span class="string">'1'</span>) decimal += <span class="function">pow</span>(2, power);
+        power--;
+    }
+
+    <span class="comment">// Fractional part conversion</span>
+    <span class="keyword">if</span> (dotIndex != -1) {
+        <span class="type">int</span> fractionalPower = -1;
+        <span class="keyword">for</span> (i = dotIndex + 1; binary[i] != <span class="string">'\0'</span>; i++) {
+            <span class="keyword">if</span> (binary[i] == <span class="string">'1'</span>) decimal += <span class="function">pow</span>(2, fractionalPower);
+            fractionalPower--;
+        }
+    }
+
+    <span class="function">printf</span>(<span class="string">"Decimal: %.4f\n"</span>, decimal);
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- Program 4: Convert Fractional Decimal to Binary -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-4" class="accordion-checkbox peer hidden" />
+                <label for="toggle-4" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">4. Convert Fractional Decimal to Binary</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 4: Convert Fractional Decimal to Binary (split across 2 pages) */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;math.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;string.h&gt;</span>
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">double</span> num;
+    <span class="function">printf</span>(<span class="string">"Enter a decimal number: "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf"</span>, &num);
+
+    <span class="type">long</span> intPart = (<span class="type">long</span>)num;
+    <span class="type">double</span> fracPart = num - intPart;
+
+    <span class="comment">// Integer part conversion</span>
+    <span class="type">char</span> intBinary[65] = <span class="string">""</span>;
+    <span class="type">int</span> index = 0;
+
+    <span class="keyword">if</span> (intPart == 0) {
+        intBinary[index++] = <span class="string">'0'</span>;
+    } <span class="keyword">else</span> {
+        <span class="type">char</span> temp[65];
+        <span class="type">int</span> i;
+        <span class="type">int</span> tempIndex = 0;
+        <span class="keyword">while</span> (intPart > 0) {
+            temp[tempIndex++] = (intPart % 2) + <span class="string">'0'</span>;
+            intPart /= 2;
+        }
+        <span class="keyword">for</span> (i = tempIndex - 1; i >= 0; i--)
+            intBinary[index++] = temp[i];
+    }
+    intBinary[index] = <span class="string">'\0'</span>;
+
+    <span class="comment">// Fractional part conversion (max 4 digits for precision)</span>
+    <span class="type">char</span> fracBinary[10] = <span class="string">""</span>;
+    <span class="type">int</span> fracIndex = 0, precision = 4;
+
+    <span class="keyword">while</span> (precision-- && fracPart > 0) {
+        fracPart *= 2;
+        <span class="type">int</span> bit = (<span class="type">int</span>)fracPart;
+        fracBinary[fracIndex++] = bit + <span class="string">'0'</span>;
+        fracPart -= bit;
+    }
+    fracBinary[fracIndex] = <span class="string">'\0'</span>;
+
+    <span class="comment">// Output</span>
+    <span class="keyword">if</span> (fracIndex > 0)
+        <span class="function">printf</span>(<span class="string">"Binary: %s.%s\n"</span>, intBinary, fracBinary);
+    <span class="keyword">else</span>
+        <span class="function">printf</span>(<span class="string">"Binary: %s\n"</span>, intBinary);
+
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- Program 5: One's Complement -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-5" class="accordion-checkbox peer hidden" />
+                <label for="toggle-5" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">5. Find the One's Complement of a Binary Number</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 5: One's Complement of a Binary Number */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;string.h&gt;</span>
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">char</span> b[32];
+    <span class="type">int</span> i;
+
+    <span class="function">printf</span>(<span class="string">"Enter a binary number (e.g., 1010): "</span>);
+    <span class="function">scanf</span>(<span class="string">"%31s"</span>, b);
+
+    <span class="comment">// Iterate through the string and flip bits</span>
+    <span class="keyword">for</span> (i = 0; i < <span class="function">strlen</span>(b); i++) {
+        <span class="keyword">if</span> (b[i] == <span class="string">'0'</span>) 
+            b[i] = <span class="string">'1'</span>;
+        <span class="keyword">else</span> <span class="keyword">if</span> (b[i] == <span class="string">'1'</span>) 
+            b[i] = <span class="string">'0'</span>;
+    }
+
+    <span class="function">printf</span>(<span class="string">"One's complement: %s\n"</span>, b);
+
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- Program 6: Two's Complement -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-6" class="accordion-checkbox peer hidden" />
+                <label for="toggle-6" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">6. Find the Two's Complement of a Binary Number</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 6: Two's Complement of a Binary Number */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;string.h&gt;</span>
+
+<span class="type">void</span> <span class="function">addOne</span>(<span class="type">char</span> *binary, <span class="type">int</span> len) {
+    <span class="type">int</span> carry = 1;
+    <span class="comment">// Iterate backward, adding 1 to the one's complement</span>
+    <span class="keyword">for</span> (<span class="type">int</span> i = len - 1; i >= 0 && carry == 1; i--) {
+        <span class="keyword">if</span> (binary[i] == <span class="string">'0'</span>) {
+            binary[i] = <span class="string">'1'</span>;
+            carry = 0;
+        } <span class="keyword">else</span> {
+            binary[i] = <span class="string">'0'</span>;
+        }
+    }
+    <span class="comment">// Check for overflow</span>
+    <span class="keyword">if</span> (carry == 1)
+        <span class="function">printf</span>(<span class="string">"Warning: Two's complement overflow!\n"</span>);
+}
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">char</span> b[32];
+    <span class="function">printf</span>(<span class="string">"Enter a binary number (e.g., 1010): "</span>);
+    <span class="function">scanf</span>(<span class="string">"%31s"</span>, b);
+
+    <span class="type">int</span> len = <span class="function">strlen</span>(b);
+    <span class="type">int</span> i;
+
+    <span class="comment">// 1. One's complement (Flip bits)</span>
+    <span class="keyword">for</span> (i = 0; i < len; i++) {
+        <span class="keyword">if</span> (b[i] == <span class="string">'0'</span>) 
+            b[i] = <span class="string">'1'</span>;
+        <span class="keyword">else</span> <span class="keyword">if</span> (b[i] == <span class="string">'1'</span>) 
+            b[i] = <span class="string">'0'</span>;
+    }
+
+    <span class="comment">// 2. Add one to get two's complement</span>
+    <span class="function">addOne</span>(b, len);
+
+    <span class="function">printf</span>(<span class="string">"Two's complement: %s\n"</span>, b);
+
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- SECTION II: Floating Point Arithmetic (7-10) -->
+            <!-- ============================================== -->
+            <h3 class="group-heading">II. Floating Point Arithmetic</h3>
+
+            <!-- Program 7: Addition of Floating Point Numbers -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-7" class="accordion-checkbox peer hidden" />
+                <label for="toggle-7" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">7. Floating Point Addition (Mantissa E Exponent)</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 7: Addition of Floating Point Numbers */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;math.h&gt;</span>
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">double</span> m1, m2, resultMantissa;
+    <span class="type">int</span> e1, e2, resultExponent;
+
+    <span class="function">printf</span>(<span class="string">"Addition of floating point: \n"</span>);
+    <span class="function">printf</span>(<span class="string">"Enter first number (mantissa E exponent, e.g., 0.3568 E 4): "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf E %d"</span>, &m1, &e1);
+    <span class="function">printf</span>(<span class="string">"Enter second number (mantissa E exponent, e.g., 0.8314 E 4): "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf E %d"</span>, &m2, &e2);
+
+    <span class="comment">// Convert to standard form (denormalization)</span>
+    <span class="type">double</span> num1 = m1 * <span class="function">pow</span>(10, e1);
+    <span class="type">double</span> num2 = m2 * <span class="function">pow</span>(10, e2);
+
+    <span class="type">double</span> sum = num1 + num2;
+
+    <span class="comment">// Convert result back to mantissa E exponent (normalization)</span>
+    <span class="keyword">if</span> (sum != 0) {
+        resultExponent = (<span class="type">int</span>)<span class="function">floor</span>(<span class="function">log10</span>(<span class="function">fabs</span>(sum)));
+        resultMantissa = sum / <span class="function">pow</span>(10, resultExponent);
+    } <span class="keyword">else</span> {
+        resultMantissa = 0.0;
+        resultExponent = 0;
+    }
+
+    <span class="function">printf</span>(<span class="string">"Result: %.4f E %d\n"</span>, resultMantissa, resultExponent);
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- Program 8: Subtraction of Floating Point Numbers -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-8" class="accordion-checkbox peer hidden" />
+                <label for="toggle-8" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">8. Floating Point Subtraction (Mantissa E Exponent)</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 8: Subtraction of Floating Point Numbers */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;math.h&gt;</span>
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">double</span> m1, m2, resultMantissa;
+    <span class="type">int</span> e1, e2, resultExponent;
+
+    <span class="function">printf</span>(<span class="string">"Subtraction of floating points: \n"</span>);
+    <span class="function">printf</span>(<span class="string">"Enter first number (mantissa E exponent): "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf E %d"</span>, &m1, &e1);
+    <span class="function">printf</span>(<span class="string">"Enter second number (mantissa E exponent): "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf E %d"</span>, &m2, &e2);
+
+    <span class="comment">// Convert to standard form</span>
+    <span class="type">double</span> num1 = m1 * <span class="function">pow</span>(10, e1);
+    <span class="type">double</span> num2 = m2 * <span class="function">pow</span>(10, e2);
+
+    <span class="type">double</span> diff = num1 - num2;
+
+    <span class="comment">// Convert result back to mantissa E exponent</span>
+    <span class="keyword">if</span> (diff != 0) {
+        resultExponent = (<span class="type">int</span>)<span class="function">floor</span>(<span class="function">log10</span>(<span class="function">fabs</span>(diff)));
+        resultMantissa = diff / <span class="function">pow</span>(10, resultExponent);
+    } <span class="keyword">else</span> {
+        resultMantissa = 0.0;
+        resultExponent = 0;
+    }
+
+    <span class="function">printf</span>(<span class="string">"Result: %.4f E %d\n"</span>, resultMantissa, resultExponent);
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- Program 9: Multiplication of Floating Point Numbers -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-9" class="accordion-checkbox peer hidden" />
+                <label for="toggle-9" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">9. Floating Point Multiplication (Mantissa E Exponent)</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 9: Multiplication of Floating Point Numbers */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;math.h&gt;</span>
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">double</span> m1, m2, resultMantissa;
+    <span class="type">int</span> e1, e2, resultExponent;
+
+    <span class="function">printf</span>(<span class="string">"Enter first number (mantissa E exponent): "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf E %d"</span>, &m1, &e1);
+    <span class="function">printf</span>(<span class="string">"Enter second number (mantissa E exponent): "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf E %d"</span>, &m2, &e2);
+
+    <span class="comment">// Convert to standard form</span>
+    <span class="type">double</span> num1 = m1 * <span class="function">pow</span>(10, e1);
+    <span class="type">double</span> num2 = m2 * <span class="function">pow</span>(10, e2);
+
+    <span class="type">double</span> product = num1 * num2;
+
+    <span class="comment">// Convert result back to mantissa E exponent</span>
+    <span class="keyword">if</span> (product != 0) {
+        resultExponent = (<span class="type">int</span>)<span class="function">floor</span>(<span class="function">log10</span>(<span class="function">fabs</span>(product)));
+        resultMantissa = product / <span class="function">pow</span>(10, resultExponent);
+    } <span class="keyword">else</span> {
+        resultMantissa = 0.0;
+        resultExponent = 0;
+    }
+
+    <span class="function">printf</span>(<span class="string">"Result: %.4f E %d\n"</span>, resultMantissa, resultExponent);
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- Program 10: Division of Floating Point Numbers -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-10" class="accordion-checkbox peer hidden" />
+                <label for="toggle-10" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">10. Floating Point Division (Mantissa E Exponent)</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 10: Division of Floating Point Numbers */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;math.h&gt;</span>
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">double</span> m1, m2, resultMantissa;
+    <span class="type">int</span> e1, e2, resultExponent;
+
+    <span class="function">printf</span>(<span class="string">"Enter first number (mantissa E exponent): "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf E %d"</span>, &m1, &e1);
+    <span class="function">printf</span>(<span class="string">"Enter second number (mantissa E exponent): "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf E %d"</span>, &m2, &e2);
+
+    <span class="keyword">if</span> (m2 == 0.0) {
+        <span class="function">printf</span>(<span class="string">"Error: Division by zero!\n"</span>);
+        <span class="keyword">return</span> 1;
+    }
+
+    <span class="comment">// Convert to standard form</span>
+    <span class="type">double</span> num1 = m1 * <span class="function">pow</span>(10, e1);
+    <span class="type">double</span> num2 = m2 * <span class="function">pow</span>(10, e2);
+
+    <span class="type">double</span> quotient = num1 / num2;
+
+    <span class="comment">// Convert result back to mantissa E exponent</span>
+    <span class="keyword">if</span> (quotient != 0) {
+        resultExponent = (<span class="type">int</span>)<span class="function">floor</span>(<span class="function">log10</span>(<span class="function">fabs</span>(quotient)));
+        resultMantissa = quotient / <span class="function">pow</span>(10, resultExponent);
+    } <span class="keyword">else</span> {
+        resultMantissa = 0.0;
+        resultExponent = 0;
+    }
+
+    <span class="function">printf</span>(<span class="string">"Result: %.4f E %d\n"</span>, resultMantissa, resultExponent);
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- SECTION III: Root Finding Methods (11-13) -->
+            <!-- ============================================== -->
+            <h3 class="group-heading">III. Root Finding Methods</h3>
+
+            <!-- Program 11: Bisection Method -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-11" class="accordion-checkbox peer hidden" />
+                <label for="toggle-11" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">11. Solve for Roots using the Bisection Method</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 11: Bisection Method */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;math.h&gt;</span>
+
+<span class="comment">// Function to find the root of: f(x) = x^3 - 2x - 5</span>
+<span class="type">double</span> <span class="function">f</span>(<span class="type">double</span> x) {
+    <span class="keyword">return</span> x * x * x - 2 * x - 5;
+}
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">double</span> a, b, c, prev_c = 0;
+    <span class="type">int</span> max_iter = 20, i;
+
+    <span class="function">printf</span>(<span class="string">"Enter the interval [a, b]: "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf %lf"</span>, &a, &b);
+
+    <span class="keyword">if</span> (<span class="function">f</span>(a) * <span class="function">f</span>(b) >= 0) {
+        <span class="function">printf</span>(<span class="string">"Invalid interval. f(a) and f(b) must have opposite signs.\n"</span>);
+        <span class="keyword">return</span> 0;
+    }
+
+    <span class="function">printf</span>(<span class="string">"\nRoots using bisection method: \n"</span>);
+    <span class="function">printf</span>(<span class="string">"\nIter\t a\t\t b\t\t c\t\t f(c)\n"</span>);
+
+    <span class="keyword">for</span> (i = 1; i <= max_iter; i++) {
+        c = (a + b) / 2;
+        <span class="function">printf</span>(<span class="string">"%d\t %.6lf\t%.6lf\t%.6lf\t %.6lf\n"</span>, i, a, b, c, <span class="function">f</span>(c));
+
+        <span class="keyword">if</span> (<span class="function">f</span>(a) * <span class="function">f</span>(c) < 0)
+            b = c;
+        <span class="keyword">else</span>
+            a = c;
+
+        <span class="comment">// Check for convergence</span>
+        <span class="keyword">if</span> (<span class="function">fabs</span>(c - prev_c) < 0.001)
+            <span class="keyword">break</span>;
+
+        prev_c = c;
+    }
+
+    <span class="function">printf</span>(<span class="string">"\nApproximate root = %.3lf\n"</span>, c);
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- Program 12: Regula Falsi Method -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-12" class="accordion-checkbox peer hidden" />
+                <label for="toggle-12" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">12. Solve for Roots using the Regula Falsi Method</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 12: Regula Falsi Method */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;math.h&gt;</span>
+
+<span class="comment">// Function to find the root of: f(x) = x^3 - 2x - 5</span>
+<span class="type">double</span> <span class="function">f2</span>(<span class="type">double</span> x) {
+    <span class="keyword">return</span> x * x * x - 2 * x - 5;
+}
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">double</span> a, b, c, prev_c = 0;
+    <span class="type">int</span> max_iter = 50, i;
+    <span class="type">double</span> tolerance = 0.001;
+
+    <span class="function">printf</span>(<span class="string">"Enter the interval [a, b]: "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf %lf"</span>, &a, &b);
+
+    <span class="keyword">if</span> (<span class="function">f2</span>(a) * <span class="function">f2</span>(b) >= 0) {
+        <span class="function">printf</span>(<span class="string">"Invalid interval. f(a) and f(b) must have opposite signs.\n"</span>);
+        <span class="keyword">return</span> 0;
+    }
+
+    <span class="function">printf</span>(<span class="string">"\nRoots using regula falsi method: \n"</span>);
+    <span class="function">printf</span>(<span class="string">"\nIter\t a\t\t b\t\t c\t\t f(c)\n"</span>);
+
+    <span class="keyword">for</span> (i = 1; i <= max_iter; i++) {
+        <span class="comment">// Regula Falsi Formula</span>
+        c = (a * <span class="function">f2</span>(b) - b * <span class="function">f2</span>(a)) / (<span class="function">f2</span>(b) - <span class="function">f2</span>(a));
+
+        <span class="function">printf</span>(<span class="string">"%d\t %.6lf\t%.6lf\t %.6lf\t %.6lf\n"</span>, i, a, b, c, <span class="function">f2</span>(c));
+
+        <span class="keyword">if</span> (<span class="function">fabs</span>(c - prev_c) < tolerance)
+            <span class="keyword">break</span>;
+
+        <span class="keyword">if</span> (<span class="function">f2</span>(a) * <span class="function">f2</span>(c) < 0)
+            b = c;
+        <span class="keyword">else</span>
+            a = c;
+
+        prev_c = c;
+    }
+
+    <span class="function">printf</span>(<span class="string">"\nApproximate root = %.3lf\n"</span>, c);
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- Program 13: Newton Raphson Method -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-13" class="accordion-checkbox peer hidden" />
+                <label for="toggle-13" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">13. Solve for Roots using the Newton-Raphson Method</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 13: Newton Raphson Method */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;math.h&gt;</span>
+
+<span class="comment">// Function: f(x) = x^3 - 2x - 5</span>
+<span class="type">double</span> <span class="function">f3</span>(<span class="type">double</span> x) {
+    <span class="keyword">return</span> x * x * x - 2 * x - 5;
+}
+
+<span class="comment">// Derivative of the function: f'(x) = 3x^2 - 2</span>
+<span class="type">double</span> <span class="function">f3prime</span>(<span class="type">double</span> x) {
+    <span class="keyword">return</span> 3 * x * x - 2;
+}
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">double</span> x0, x1;
+    <span class="type">int</span> max_iter = 50, i;
+    <span class="type">double</span> tolerance = 0.001;
+
+    <span class="function">printf</span>(<span class="string">"Enter initial guess: "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf"</span>, &x0);
+
+    <span class="function">printf</span>(<span class="string">"\nRoots using newton raphson method: \n"</span>);
+    <span class="function">printf</span>(<span class="string">"\nIter\t x\t\t f(x)\n"</span>);
+
+    <span class="keyword">for</span> (i = 1; i <= max_iter; i++) {
+        <span class="comment">// Newton-Raphson Formula</span>
+        x1 = x0 - <span class="function">f3</span>(x0) / <span class="function">f3prime</span>(x0);
+
+        <span class="function">printf</span>(<span class="string">"%d\t %.6lf\t %.6lf\n"</span>, i, x1, <span class="function">f3</span>(x1));
+
+        <span class="keyword">if</span> (<span class="function">fabs</span>(x1 - x0) < tolerance)
+            <span class="keyword">break</span>;
+
+        x0 = x1;
+    }
+
+    <span class="function">printf</span>(<span class="string">"\nApproximate root = %.3lf\n"</span>, x1);
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- SECTION IV: System of Linear Equations (14-16) -->
+            <!-- ============================================== -->
+            <h3 class="group-heading">IV. System of Linear Equations</h3>
+
+            <!-- Program 14: Gauss Elimination Method -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-14" class="accordion-checkbox peer hidden" />
+                <label for="toggle-14" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">14. Solve Linear Equations using Gauss Elimination</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 14: Gauss Elimination Method */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#define</span> MAX 10
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">int</span> n, i, j, k;
+    <span class="type">double</span> a[MAX][MAX + 1], x[MAX];
+
+    <span class="function">printf</span>(<span class="string">"Enter number of equations: "</span>);
+    <span class="function">scanf</span>(<span class="string">"%d"</span>, &n);
+
+    <span class="comment">// Read coefficients</span>
+    <span class="keyword">for</span> (i = 0; i < n; i++) {
+        <span class="function">printf</span>(<span class="string">"Enter coefficients of equation %d (a1 a2 ... an rhs): "</span>, i + 1);
+        <span class="keyword">for</span> (j = 0; j <= n; j++) {
+            <span class="function">scanf</span>(<span class="string">"%lf"</span>, &a[i][j]);
+        }
+    }
+
+    <span class="comment">// Forward Elimination: Convert to Upper Triangular form</span>
+    <span class="keyword">for</span> (k = 0; k < n - 1; k++) {
+        <span class="keyword">for</span> (i = k + 1; i < n; i++) {
+            <span class="type">double</span> factor = a[i][k] / a[k][k];
+            <span class="keyword">for</span> (j = k; j <= n; j++) {
+                a[i][j] -= factor * a[k][j];
+            }
+        }
+    }
+
+    <span class="comment">// Back Substitution: Solve for variables</span>
+    <span class="keyword">for</span> (i = n - 1; i >= 0; i--) {
+        <span class="type">double</span> sum = a[i][n];
+        <span class="keyword">for</span> (j = i + 1; j < n; j++) {
+            sum -= a[i][j] * x[j];
+        }
+        x[i] = sum / a[i][i];
+    }
+
+    <span class="function">printf</span>(<span class="string">"\nSolution:\n"</span>);
+    <span class="keyword">for</span> (i = 0; i < n; i++) {
+        <span class="function">printf</span>(<span class="string">"x%d = %.4lf\n"</span>, i + 1, x[i]);
+    }
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- Program 15: Gauss-Jordan Method -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-15" class="accordion-checkbox peer hidden" />
+                <label for="toggle-15" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">15. Solve Linear Equations using Gauss-Jordan Method</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 15: Gauss-Jordan Method */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#define</span> MAX 10
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">int</span> n, i, j, k;
+    <span class="type">double</span> a[MAX][MAX + 1];
+
+    <span class="function">printf</span>(<span class="string">"Enter number of equations: "</span>);
+    <span class="function">scanf</span>(<span class="string">"%d"</span>, &n);
+
+    <span class="keyword">for</span> (i = 0; i < n; i++) {
+        <span class="function">printf</span>(<span class="string">"Enter coefficients of equation %d (a1 a2 ... an rhs): "</span>, i + 1);
+        <span class="keyword">for</span> (j = 0; j <= n; j++) {
+            <span class="function">scanf</span>(<span class="string">"%lf"</span>, &a[i][j]);
+        }
+    }
+
+    <span class="comment">// Applying Gauss-Jordan Elimination</span>
+    <span class="keyword">for</span> (i = 0; i < n; i++) {
+        <span class="type">double</span> diag = a[i][i];
+
+        <span class="comment">// Make diagonal element 1</span>
+        <span class="keyword">for</span> (j = 0; j <= n; j++) {
+            a[i][j] /= diag; 
+        }
+
+        <span class="comment">// Eliminate other elements in the column</span>
+        <span class="keyword">for</span> (k = 0; k < n; k++) {
+            <span class="keyword">if</span> (k != i) {
+                <span class="type">double</span> fact = a[k][i];
+                <span class="keyword">for</span> (j = 0; j <= n; j++) {
+                    a[k][j] -= fact * a[i][j]; <span class="comment">// Make other elements in column 0</span>
+                }
+            }
+        }
+    }
+
+    <span class="function">printf</span>(<span class="string">"\nSolution:\n"</span>);
+    <span class="keyword">for</span> (i = 0; i < n; i++) {
+        <span class="function">printf</span>(<span class="string">"x%d = %.4lf\n"</span>, i + 1, a[i][n]);
+    }
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- Program 16: Gauss-Seidel Method -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-16" class="accordion-checkbox peer hidden" />
+                <label for="toggle-16" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">16. Solve Linear Equations using Gauss-Seidel Iteration</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 16: Gauss-Seidel Method */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;math.h&gt;</span>
+<span class="keyword">#define</span> MAX 10
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">int</span> n, i, j, iter, max_iter = 100;
+    <span class="type">double</span> a[MAX][MAX + 1], x[MAX] = {0}, x_old[MAX];
+    <span class="type">double</span> tol = 1e-6;
+
+    <span class="function">printf</span>(<span class="string">"Enter number of equations: "</span>);
+    <span class="function">scanf</span>(<span class="string">"%d"</span>, &n);
+
+    <span class="keyword">for</span> (i = 0; i < n; i++) {
+        <span class="function">printf</span>(<span class="string">"Enter coefficients of equation %d (a1 a2... an rhs): "</span>, i + 1);
+        <span class="keyword">for</span> (j = 0; j <= n; j++) {
+            <span class="function">scanf</span>(<span class="string">"%lf"</span>, &a[i][j]);
+        }
+    }
+
+    <span class="keyword">for</span> (iter = 1; iter <= max_iter; iter++) {
+        <span class="comment">// Store current solution for convergence check</span>
+        <span class="keyword">for</span> (i = 0; i < n; i++) {
+            x_old[i] = x[i];
+        }
+
+        <span class="comment">// Calculate new x values</span>
+        <span class="keyword">for</span> (i = 0; i < n; i++) {
+            <span class="type">double</span> sum = a[i][n]; <span class="comment">// Start with RHS</span>
+
+            <span class="keyword">for</span> (j = 0; j < n; j++) {
+                <span class="keyword">if</span> (j != i) sum -= a[i][j] * x[j]; <span class="comment">// Subtract known terms</span>
+            }
+            x[i] = sum / a[i][i]; <span class="comment">// Update and immediately use new value (Gauss-Seidel)</span>
+        }
+
+        <span class="comment">// Check for convergence</span>
+        <span class="type">int</span> conv = 1;
+        <span class="keyword">for</span> (i = 0; i < n; i++) {
+            <span class="keyword">if</span> (<span class="function">fabs</span>(x[i] - x_old[i]) > tol) conv = 0;
+        }
+
+        <span class="keyword">if</span> (conv) <span class="keyword">break</span>;
+    }
+
+    <span class="function">printf</span>(<span class="string">"\nSolution after %d iterations:\n"</span>, iter);
+    <span class="keyword">for</span> (i = 0; i < n; i++) {
+        <span class="function">printf</span>(<span class="string">"x%d = %.4lf\n"</span>, i + 1, x[i]);
+    }
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- SECTION V: Interpolation Methods (17-21) -->
+            <!-- ============================================== -->
+            <h3 class="group-heading">V. Interpolation Methods</h3>
+
+            <!-- Program 17: Inverse Lagrange Interpolation -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-17" class="accordion-checkbox peer hidden" />
+                <label for="toggle-17" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">17. Inverse Lagrange Interpolation (Find x given y)</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 17: Inverse Lagrange Interpolation */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+
+<span class="type">double</span> <span class="function">lagrange</span>(<span class="type">int</span> n, <span class="type">double</span> X[], <span class="type">double</span> Y[], <span class="type">double</span> x) {
+    <span class="type">double</span> sum = 0;
+    <span class="type">int</span> i, j;
+
+    <span class="keyword">for</span> (i = 0; i < n; i++) {
+        <span class="type">double</span> L = 1;
+        <span class="keyword">for</span> (j = 0; j < n; j++) {
+            <span class="keyword">if</span> (j != i) 
+                L *= (x - X[j]) / (X[i] - X[j]);
+        }
+        sum += Y[i] * L;
+    }
+    <span class="keyword">return</span> sum;
+}
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">int</span> n, i;
+    <span class="type">double</span> X[20], Y[20], y;
+
+    <span class="function">printf</span>(<span class="string">"Enter number of data points: "</span>);
+    <span class="function">scanf</span>(<span class="string">"%d"</span>, &n);
+
+    <span class="function">printf</span>(<span class="string">"Enter the data points (x, y):\n"</span>);
+    <span class="keyword">for</span> (i = 0; i < n; i++) {
+        <span class="function">scanf</span>(<span class="string">"%lf %lf"</span>, &X[i], &Y[i]);
+    }
+
+    <span class="function">printf</span>(<span class="string">"Enter the y value to find the corresponding x: "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf"</span>, &y);
+
+    <span class="comment">// Swap X and Y arrays for inverse interpolation (y becomes the x-axis)</span>
+    <span class="type">double</span> x_est = <span class="function">lagrange</span>(n, Y, X, y);
+
+    <span class="function">printf</span>(<span class="string">"Estimated x for y = %.4lf is %.4lf\n"</span>, y, x_est);
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- Program 18: Lagrange Interpolation -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-18" class="accordion-checkbox peer hidden" />
+                <label for="toggle-18" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">18. Lagrange Interpolation (Find y given x)</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 18: Lagrange Interpolation */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+
+<span class="type">double</span> <span class="function">lagrange_poly</span>(<span class="type">int</span> n, <span class="type">double</span> X[], <span class="type">double</span> Y[], <span class="type">double</span> x) {
+    <span class="type">double</span> sum = 0;
+    <span class="type">int</span> i, j;
+
+    <span class="comment">// Summation loop</span>
+    <span class="keyword">for</span> (i = 0; i < n; i++) {
+        <span class="type">double</span> L = 1; <span class="comment">// Lagrange base polynomial L_i(x)</span>
+
+        <span class="comment">// Product loop</span>
+        <span class="keyword">for</span> (j = 0; j < n; j++) {
+            <span class="keyword">if</span> (i != j) 
+                L *= (x - X[j]) / (X[i] - X[j]);
+        }
+        sum += L * Y[i];
+    }
+    <span class="keyword">return</span> sum;
+}
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">int</span> n, i;
+    <span class="type">double</span> X[20], Y[20], x;
+
+    <span class="function">printf</span>(<span class="string">"Enter number of data points: "</span>);
+    <span class="function">scanf</span>(<span class="string">"%d"</span>, &n);
+
+    <span class="function">printf</span>(<span class="string">"Enter the data points (x, y):\n"</span>);
+    <span class="keyword">for</span> (i = 0; i < n; i++) {
+        <span class="function">scanf</span>(<span class="string">"%lf %lf"</span>, &X[i], &Y[i]);
+    }
+
+    <span class="function">printf</span>(<span class="string">"Enter the value of x to find y: "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf"</span>, &x);
+
+    <span class="type">double</span> y_est = <span class="function">lagrange_poly</span>(n, X, Y, x);
+
+    <span class="function">printf</span>(<span class="string">"Interpolated value at x = %.4lf is %.4lf\n"</span>, x, y_est);
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- Program 19: Newton's Forward Difference Interpolation -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-19" class="accordion-checkbox peer hidden" />
+                <label for="toggle-19" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">19. Newton's Forward Difference Interpolation</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 19: Newton's Forward Difference Interpolation */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">int</span> n, i, j;
+    <span class="type">double</span> x[20], y[20][20], xp, h, u, u_term, sum;
+
+    <span class="function">printf</span>(<span class="string">"Enter number of data points: "</span>);
+    <span class="function">scanf</span>(<span class="string">"%d"</span>, &n);
+
+    <span class="function">printf</span>(<span class="string">"Enter the data points (x, y):\n"</span>);
+    <span class="keyword">for</span> (i = 0; i < n; i++) {
+        <span class="function">scanf</span>(<span class="string">"%lf %lf"</span>, &x[i], &y[i][0]);
+    }
+
+    <span class="comment">// Calculating the forward difference table</span>
+    <span class="keyword">for</span> (j = 1; j < n; j++) {
+        <span class="keyword">for</span> (i = 0; i < n - j; i++) {
+            y[i][j] = y[i+1][j-1] - y[i][j-1];
+        }
+    }
+
+    <span class="function">printf</span>(<span class="string">"Enter the value of x for interpolation: "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf"</span>, &xp);
+
+    h = x[1] - x[0];
+    u = (xp - x[0]) / h;
+    sum = y[0][0];
+    u_term = 1;
+
+    <span class="comment">// Apply Newton's Forward formula</span>
+    <span class="keyword">for</span> (i = 1; i < n; i++) {
+        u_term *= (u - (i - 1)) / i;
+        sum += u_term * y[0][i];
+    }
+
+    <span class="function">printf</span>(<span class="string">"Interpolated value at x = %.4lf is %.4lf\n"</span>, xp, sum);
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+            
+            <!-- Program 20: Newton's Backward Difference Interpolation -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-20" class="accordion-checkbox peer hidden" />
+                <label for="toggle-20" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">20. Newton's Backward Difference Interpolation</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 20: Newton's Backward Difference Interpolation */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">int</span> n, i, j;
+    <span class="type">double</span> x[20], y[20][20], xp, h, u, u_term, sum;
+
+    <span class="function">printf</span>(<span class="string">"Enter number of data points: "</span>);
+    <span class="function">scanf</span>(<span class="string">"%d"</span>, &n);
+
+    <span class="function">printf</span>(<span class="string">"Enter the data points (x, y):\n"</span>);
+    <span class="keyword">for</span> (i = 0; i < n; i++) {
+        <span class="function">scanf</span>(<span class="string">"%lf %lf"</span>, &x[i], &y[i][0]);
+    }
+
+    <span class="comment">// Calculating the backward difference table</span>
+    <span class="keyword">for</span> (j = 1; j < n; j++) {
+        <span class="keyword">for</span> (i = n - 1; i >= j; i--) {
+            y[i][j] = y[i][j-1] - y[i-1][j-1];
+        }
+    }
+
+    <span class="function">printf</span>(<span class="string">"Enter the value of x for interpolation: "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf"</span>, &xp);
+
+    h = x[1] - x[0];
+    u = (xp - x[n - 1]) / h;
+    sum = y[n - 1][0]; <span class="comment">// Start with the last y value</span>
+    u_term = 1;
+
+    <span class="comment">// Apply Newton's Backward formula</span>
+    <span class="keyword">for</span> (i = 1; i < n; i++) {
+        u_term *= (u + (i - 1)) / i;
+        sum += u_term * y[n - 1][i];
+    }
+
+    <span class="function">printf</span>(<span class="string">"Interpolated value at x = %.4lf is %.4lf\n"</span>, xp, sum);
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+            
+            <!-- Program 21: Newton's Divided Difference Interpolation -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-21" class="accordion-checkbox peer hidden" />
+                <label for="toggle-21" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">21. Newton's Divided Difference Interpolation</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 21: Newton's Divided Difference Interpolation */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">int</span> n, i, j;
+    <span class="type">double</span> x[20], y[20][20], xp, sum, term;
+
+    <span class="function">printf</span>(<span class="string">"Enter number of data points: "</span>);
+    <span class="function">scanf</span>(<span class="string">"%d"</span>, &n);
+
+    <span class="function">printf</span>(<span class="string">"Enter the data points (x, y):\n"</span>);
+    <span class="keyword">for</span> (i = 0; i < n; i++) {
+        <span class="function">scanf</span>(<span class="string">"%lf %lf"</span>, &x[i], &y[i][0]);
+    }
+
+    <span class="comment">// Calculating the divided difference table</span>
+    <span class="keyword">for</span> (j = 1; j < n; j++) {
+        <span class="keyword">for</span> (i = 0; i < n - j; i++) {
+            y[i][j] = (y[i + 1][j - 1] - y[i][j - 1]) / (x[i + j] - x[i]);
+        }
+    }
+
+    <span class="function">printf</span>(<span class="string">"Enter the value of x for interpolation: "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf"</span>, &xp);
+
+    sum = y[0][0];
+    term = 1;
+
+    <span class="comment">// Apply Newton's Divided Difference formula</span>
+    <span class="keyword">for</span> (i = 1; i < n; i++) {
+        term *= (xp - x[i - 1]);
+        sum += term * y[0][i];
+    }
+
+    <span class="function">printf</span>(<span class="string">"Interpolated value at x = %.4lf is %.4lf\n"</span>, xp, sum);
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- SECTION VI: Numerical Integration (22-24) -->
+            <!-- ============================================== -->
+            <h3 class="group-heading">VI. Numerical Integration</h3>
+
+            <!-- Program 22: Trapezoidal Rule -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-22" class="accordion-checkbox peer hidden" />
+                <label for="toggle-22" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">22. Numerical Integration: Trapezoidal Rule</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 22: Trapezoidal Rule */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+
+<span class="comment">// Function to integrate, e.g., f(x) = x^2</span>
+<span class="type">double</span> <span class="function">f</span>(<span class="type">double</span> x) {
+    <span class="keyword">return</span> x * x;
+}
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">int</span> n, i;
+    <span class="type">double</span> a, b, h, sum = 0;
+
+    <span class="function">printf</span>(<span class="string">"Enter lower limit (a), upper limit (b), and number of intervals (n): "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf %lf %d"</span>, &a, &b, &n);
+
+    h = (b - a) / n;
+    
+    <span class="comment">// Sum starts with f(a) + f(b)</span>
+    sum = <span class="function">f</span>(a) + <span class="function">f</span>(b);
+
+    <span class="comment">// Add 2 * f(a + i*h) for intermediate points</span>
+    <span class="keyword">for</span> (i = 1; i < n; i++) {
+        sum += 2 * <span class="function">f</span>(a + i * h);
+    }
+
+    <span class="type">double</span> result = sum * h / 2.0;
+
+    <span class="function">printf</span>(<span class="string">"Integration result = %.4lf\n"</span>, result);
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- Program 23: Simpson's 1/3 Rule -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-23" class="accordion-checkbox peer hidden" />
+                <label for="toggle-23" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">23. Numerical Integration: Simpson's 1/3 Rule</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 23: Simpson's 1/3 Rule */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+
+<span class="comment">// Function to integrate, e.g., f(x) = x^2</span>
+<span class="type">double</span> <span class="function">f</span>(<span class="type">double</span> x) {
+    <span class="keyword">return</span> x * x;
+}
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">int</span> n, i;
+    <span class="type">double</span> a, b, h, sum = 0;
+
+    <span class="function">printf</span>(<span class="string">"Enter lower limit (a), upper limit (b), and number of intervals (n, must be even): "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf %lf %d"</span>, &a, &b, &n);
+
+    h = (b - a) / n;
+    
+    <span class="comment">// Sum starts with f(a) + f(b)</span>
+    sum = <span class="function">f</span>(a) + <span class="function">f</span>(b);
+
+    <span class="comment">// Apply 4x for odd terms, 2x for even terms</span>
+    <span class="keyword">for</span> (i = 1; i < n; i++) {
+        <span class="keyword">if</span> (i % 2 == 0)
+            sum += 2 * <span class="function">f</span>(a + i * h); <span class="comment">// Even terms</span>
+        <span class="keyword">else</span>
+            sum += 4 * <span class="function">f</span>(a + i * h); <span class="comment">// Odd terms</span>
+    }
+
+    <span class="type">double</span> result = sum * h / 3.0;
+
+    <span class="function">printf</span>(<span class="string">"Integration result = %.4lf\n"</span>, result);
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- Program 24: Simpson's 3/8 Rule -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-24" class="accordion-checkbox peer hidden" />
+                <label for="toggle-24" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">24. Numerical Integration: Simpson's 3/8 Rule</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 24: Simpson's 3/8 Rule */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+
+<span class="comment">// Function to integrate, e.g., f(x) = x^2</span>
+<span class="type">double</span> <span class="function">f</span>(<span class="type">double</span> x) {
+    <span class="keyword">return</span> x * x;
+}
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">int</span> n, i;
+    <span class="type">double</span> a, b, h, sum = 0;
+
+    <span class="function">printf</span>(<span class="string">"Enter lower limit (a), upper limit (b), and number of intervals (n, must be multiple of 3): "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf %lf %d"</span>, &a, &b, &n);
+
+    h = (b - a) / n;
+    
+    <span class="comment">// Sum starts with f(a) + f(b)</span>
+    sum = <span class="function">f</span>(a) + <span class="function">f</span>(b);
+
+    <span class="comment">// Apply 2x for multiples of 3, 3x for other terms</span>
+    <span class="keyword">for</span> (i = 1; i < n; i++) {
+        <span class="keyword">if</span> (i % 3 == 0)
+            sum += 2 * <span class="function">f</span>(a + i * h); <span class="comment">// Multiples of 3</span>
+        <span class="keyword">else</span>
+            sum += 3 * <span class="function">f</span>(a + i * h); <span class="comment">// Other terms</span>
+    }
+
+    <span class="type">double</span> result = 3 * h * sum / 8.0;
+
+    <span class="function">printf</span>(<span class="string">"Integration result = %.4lf\n"</span>, result);
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- SECTION VII: Differential Equation Solvers (25-28) -->
+            <!-- ============================================== -->
+            <h3 class="group-heading">VII. Differential Equation Solvers</h3>
+
+            <!-- Program 25: Euler's Method -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-25" class="accordion-checkbox peer hidden" />
+                <label for="toggle-25" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">25. Solve ODE using Euler's Method</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 25: Euler's Method */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+
+<span class="comment">// Function dy/dx = f(x, y), e.g., x + y</span>
+<span class="type">double</span> <span class="function">f</span>(<span class="type">double</span> x, <span class="type">double</span> y) {
+    <span class="keyword">return</span> x + y;
+}
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">double</span> x0, y0, xn, h, x, y;
+    <span class="type">int</span> n, i;
+
+    <span class="function">printf</span>(<span class="string">"Enter initial values (x0, y0), final x (xn), and number of steps (n): "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf %lf %lf %d"</span>, &x0, &y0, &xn, &n);
+
+    h = (xn - x0) / n;
+    x = x0;
+    y = y0;
+
+    <span class="function">printf</span>(<span class="string">"\nIter\t x\t\t y\n"</span>);
+
+    <span class="keyword">for</span> (i = 0; i <= n; i++) {
+        <span class="function">printf</span>(<span class="string">"%d\t %.4lf\t %.4lf\n"</span>, i, x, y);
+        
+        <span class="comment">// Euler's Formula: y(i+1) = y(i) + h * f(x(i), y(i))</span>
+        y = y + h * <span class="function">f</span>(x, y);
+        x += h;
+    }
+
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+            <!-- Program 26: Modified Euler's Method -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-26" class="accordion-checkbox peer hidden" />
+                <label for="toggle-26" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">26. Solve ODE using Modified Euler's Method</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 26: Modified Euler's Method */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+
+<span class="comment">// Function dy/dx = f(x, y), e.g., x + y</span>
+<span class="type">double</span> <span class="function">f</span>(<span class="type">double</span> x, <span class="type">double</span> y) {
+    <span class="keyword">return</span> x + y;
+}
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">double</span> x0, y0, xn, h, x, y, y_pred, k1, k2;
+    <span class="type">int</span> n, i;
+
+    <span class="function">printf</span>(<span class="string">"Enter initial values (x0, y0), final x (xn), and number of steps (n): "</span>);
+    <span class="comment">// Note: The provided scanf specifiers look inconsistent in the document, using %lf %lf %lf %d based on context.</span>
+    <span class="function">scanf</span>(<span class="string">"%lf %lf %lf %d"</span>, &x0, &y0, &xn, &n); 
+
+    h = (xn - x0) / n;
+    x = x0;
+    y = y0;
+
+    <span class="function">printf</span>(<span class="string">"\nIter\t x\t\t y\n"</span>);
+
+    <span class="keyword">for</span> (i = 0; i <= n; i++) {
+        <span class="function">printf</span>(<span class="string">"%d\t %.4lf\t %.4lf\n"</span>, i, x, y);
+        
+        k1 = <span class="function">f</span>(x, y);
+        y_pred = y + h * k1; <span class="comment">// Euler's Predictor step</span>
+        k2 = <span class="function">f</span>(x + h, y_pred);
+        
+        <span class="comment">// Corrector step</span>
+        y = y + h * (k1 + k2) / 2.0;
+        x += h;
+    }
+
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+            <!-- Program 27: Runge-Kutta 2nd Order Method -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-27" class="accordion-checkbox peer hidden" />
+                <label for="toggle-27" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">27. Solve ODE using Runge-Kutta 2nd Order Method</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 27: Runge-Kutta 2nd Order Method (Midpoint/Heun) */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+
+<span class="comment">// Function dy/dx = f(x, y), e.g., x + y</span>
+<span class="type">double</span> <span class="function">f</span>(<span class="type">double</span> x, <span class="type">double</span> y) {
+    <span class="keyword">return</span> x + y;
+}
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">double</span> x0, y0, xn, h, x, y, k1, k2;
+    <span class="type">int</span> n, i;
+
+    <span class="function">printf</span>(<span class="string">"Enter initial values (x0, y0), final x (xn), and number of steps (n): "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf %lf %lf %d"</span>, &x0, &y0, &xn, &n);
+
+    h = (xn - x0) / n;
+    x = x0;
+    y = y0;
+
+    <span class="function">printf</span>(<span class="string">"\nIter\t x\t\t y\n"</span>);
+
+    <span class="keyword">for</span> (i = 0; i <= n; i++) {
+        <span class="function">printf</span>(<span class="string">"%d\t %.4lf\t %.4lf\n"</span>, i, x, y);
+        
+        k1 = <span class="function">f</span>(x, y);
+        k2 = <span class="function">f</span>(x + h / 2.0, y + h * k1 / 2.0); <span class="comment">// Midpoint calculation</span>
+        
+        <span class="comment">// R-K 2nd Order formula</span>
+        y = y + h * k2;
+        x += h;
+    }
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+            <!-- Program 28: Runge-Kutta 4th Order Method -->
+            <div class="rounded-xl shadow-lg bg-white overflow-hidden border border-gray-100 transition duration-300 hover:shadow-xl">
+                <input type="checkbox" id="toggle-28" class="accordion-checkbox peer hidden" />
+                <label for="toggle-28" class="flex justify-between items-center p-4 cursor-pointer bg-blue-600 text-white select-none transition duration-150 rounded-t-xl hover:bg-blue-700"><h2 class="text-lg font-semibold">28. Solve ODE using Runge-Kutta 4th Order Method</h2><svg class="arrow-icon w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></label>
+                <div class="accordion-content p-0 border-t border-gray-200"><div class="p-4 bg-gray-50"><p class="mb-4 text-gray-700 font-medium">C Code Example:</p><div class="code-container"><pre class="whitespace-pre-wrap"><span class="comment">/* Program 28: Runge-Kutta 4th Order Method */</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+
+<span class="comment">// Function dy/dx = f(x, y), e.g., x + y</span>
+<span class="type">double</span> <span class="function">f</span>(<span class="type">double</span> x, <span class="type">double</span> y) {
+    <span class="keyword">return</span> x + y;
+}
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">double</span> x0, y0, xn, h, x, y, k1, k2, k3, k4;
+    <span class="type">int</span> n, i;
+
+    <span class="function">printf</span>(<span class="string">"Enter initial values (x0, y0), final x (xn), and number of steps (n): "</span>);
+    <span class="function">scanf</span>(<span class="string">"%lf %lf %lf %d"</span>, &x0, &y0, &xn, &n);
+
+    h = (xn - x0) / n;
+    x = x0;
+    y = y0;
+
+    <span class="function">printf</span>(<span class="string">"\nIter\t x\t\t y\n"</span>);
+
+    <span class="keyword">for</span> (i = 0; i <= n; i++) {
+        <span class="function">printf</span>(<span class="string">"%d\t %.4lf\t %.4lf\n"</span>, i, x, y);
+        
+        <span class="comment">// Runge-Kutta K-values</span>
+        k1 = <span class="function">f</span>(x, y);
+        k2 = <span class="function">f</span>(x + h / 2.0, y + h * k1 / 2.0);
+        k3 = <span class="function">f</span>(x + h / 2.0, y + h * k2 / 2.0);
+        k4 = <span class="function">f</span>(x + h, y + h * k3);
+        
+        <span class="comment">// R-K 4th Order formula</span>
+        y = y + (h / 6.0) * (k1 + 2 * k2 + 2 * k3 + k4);
+        x += h;
+    }
+
+    <span class="keyword">return</span> 0;
+}</pre></div></div></div>
+            </div>
+
+        </div>
+    </main>
+</body>
+</html>
